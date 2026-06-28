@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>kernloop — an autonomic control plane for AI coding agents</title>
+  <meta name="description" content="kernloop is a claims-first control plane for AI coding agents: a kernel with no intelligence, frozen contracts, governed faculties, and one canonical loop. Every capability statement is backed by a wired and tested claim.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <p class="wordmark">kernloop</p>
+    <nav aria-label="Primary">
+      <a href="#thesis">Thesis</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#honesty">Honesty</a>
+      <a href="https://github.com/kernloop/kernloop" rel="noopener noreferrer">Repository</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Documentation cannot lie about behavior.</h1>
+      <p class="lede">
+        kernloop is an <strong>autonomic control plane for AI coding agents</strong> —
+        a kernel, frozen contracts, governed faculties, and one canonical loop.
+        It does not write code; it governs the agents that do.
+      </p>
+      <p class="cta">
+        <a class="button" href="https://github.com/kernloop/kernloop" rel="noopener noreferrer">View the repository on GitHub</a>
+      </p>
+    </section>
+
+    <section id="thesis" aria-labelledby="thesis-heading">
+      <h2 id="thesis-heading">The thesis</h2>
+      <p>
+        kernloop is <em>claims-first</em>. Before a capability is implemented, a claim
+        and its acceptance test are written; the claim is the unit of progress and the
+        backlog. A capability is <strong>wiring-complete or absent</strong> — there are
+        no stub executors, no fail-closed shims, no TODO-wired exports living behind a
+        facade. Incomplete work stays on a branch, not in main behind a stub.
+      </p>
+      <p>
+        The consequence is the headline above: if a document claims a behavior, the code
+        proves it or the claim does not ship. A small, fully-true repository beats a large,
+        partially-true one. This is a wiring-complete v0 foundation — not a finished product —
+        and it is described here as exactly that.
+      </p>
+    </section>
+
+    <section id="architecture" aria-labelledby="architecture-heading">
+      <h2 id="architecture-heading">Architecture</h2>
+
+      <h3>The kernel</h3>
+      <p>
+        The kernel is the dumb, dependable core: <code>router</code>, a hash-chained
+        <code>audit</code> log, the authority <code>ladder</code>, the message
+        <code>bus</code>, and the model <code>adapters</code>. By rule the kernel
+        <strong>contains no intelligence</strong> — kernel source outside the adapters
+        cannot originate a model call.
+      </p>
+      <p class="claim-line">
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0061.yaml">CLM-0061</a>
+      </p>
+      <p>
+        Faculties never import one another; they communicate only through contracts
+        carried over the bus, an isolation the plugin lint enforces.
+      </p>
+      <p class="claim-line">
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0062.yaml">CLM-0062</a>
+      </p>
+
+      <h3>The frozen five contracts</h3>
+      <p>
+        Five contracts are frozen and zod-validated at every boundary, with no
+        <code>any</code> crossing a contract edge:
+      </p>
+      <ul class="contracts">
+        <li><code>TaskContract</code></li>
+        <li><code>Brief</code></li>
+        <li><code>Verdict</code></li>
+        <li><code>Outcome</code></li>
+        <li><code>Manifest</code></li>
+      </ul>
+      <p class="claim-line">
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0001.yaml">CLM-0001</a>
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0006.yaml">CLM-0006</a>
+      </p>
+
+      <h3>The four authority tiers</h3>
+      <p>
+        Anything automated declares its authority in its manifest, drawn from a closed
+        enum of four tiers:
+      </p>
+      <ul class="tiers">
+        <li><code>observe</code> — watches; takes no action.</li>
+        <li><code>suggest</code> — proposes; a human or higher tier decides.</li>
+        <li><code>advisory</code> — emits a non-blocking verdict.</li>
+        <li><code>enforce</code> — gates the loop.</li>
+      </ul>
+      <p>
+        Promotion up the ladder requires evidence plus human ratification and never defaults
+        upward; demotion is automatic when evidence lapses. The review gate ships at
+        <code>advisory</code> and is promotable to <code>enforce</code> per-overlay only via a
+        ratified ladder transition — it is not enforce by default.
+      </p>
+      <p class="claim-line">
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0002.yaml">CLM-0002</a>
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0016.yaml">CLM-0016</a>
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0017.yaml">CLM-0017</a>
+      </p>
+
+      <h3>The seven faculties</h3>
+      <p>
+        Intelligence lives in governed faculties, each isolated behind contracts:
+      </p>
+      <ul class="faculties">
+        <li><strong>compiler</strong></li>
+        <li><strong>memory</strong></li>
+        <li><strong>gates</strong></li>
+        <li><strong>workforce</strong></li>
+        <li><strong>observer</strong></li>
+        <li><strong>toolsmith</strong></li>
+        <li><strong>models</strong></li>
+      </ul>
+
+      <h3>The canonical loop</h3>
+      <p>
+        Work flows through one canonical loop, frozen as data so its shape cannot drift
+        silently:
+      </p>
+      <p class="loop">
+        <code>frame</code> &rarr; <code>research</code> &rarr; <code>plan</code> &rarr;
+        <code>vote</code> &rarr; <code>decompose</code> &rarr;
+        <code>fan-out [ implement &rarr; quality &rarr; review &rarr; parsimony ]</code> &rarr;
+        <code>integrate</code> &rarr; <code>retrospect</code>
+      </p>
+      <p class="claim-line">
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0042.yaml">CLM-0042</a>
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0045.yaml">CLM-0045</a>
+      </p>
+    </section>
+
+    <section id="honesty" aria-labelledby="honesty-heading">
+      <h2 id="honesty-heading">How it stays honest</h2>
+
+      <h3>An immutable audit log</h3>
+      <p>
+        Every behavior that acts appends to a hash-chained audit log — no silent actions.
+        Tampering is detected and attributed: truncating, reordering, or deleting an entry
+        fails verification.
+      </p>
+      <p class="claim-line">
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0009.yaml">CLM-0009</a>
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0012.yaml">CLM-0012</a>
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0013.yaml">CLM-0013</a>
+      </p>
+
+      <h3>The claims gate</h3>
+      <p>
+        The claims registry is verified in CI. Dangling evidence fails
+        <code>claims:check</code>, and a verified claim with no test evidence fails too.
+      </p>
+      <p class="claim-line">
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0007.yaml">CLM-0007</a>
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0008.yaml">CLM-0008</a>
+      </p>
+      <p>
+        Beyond static resolution, every cited test must actually have run and passed,
+        proven by <code>claims:verify-ran</code>. A claim that names a test which never
+        executed is not honest, so it is not green.
+      </p>
+      <p class="claim-line">
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0180.yaml">CLM-0180</a>
+      </p>
+
+      <h3>A bounded MCP surface</h3>
+      <p>
+        The MCP surface is exactly eleven tools — <code>run</code>, <code>status</code>,
+        <code>brief</code>, <code>gate</code>, <code>recall</code>, <code>remember</code>,
+        <code>distill</code>, <code>forge</code>, <code>manifest</code>, <code>audit</code>,
+        <code>observe</code> — and nothing else. Depth ships as skills, never as a twelfth tool.
+      </p>
+      <p class="claim-line">
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0033.yaml">CLM-0033</a>
+      </p>
+
+      <h3>What kernloop is not</h3>
+      <p>
+        It is not fully autonomous — a human ratifies every kernel, contract, and
+        claims-semantics change; autonomy is a governed cadence, never a license to weaken a
+        rule. It is not production-ready: it is a wiring-complete v0. It runs on a single
+        machine and trusts its overlay configuration — it is not zero-trust, Byzantine
+        fault tolerant, or distributed.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      MIT licensed &middot;
+      <a href="https://github.com/kernloop/kernloop" rel="noopener noreferrer">github.com/kernloop/kernloop</a>
+    </p>
+    <p>
+      This site is itself claims-honest: its CI resolves every
+      <span class="clm-sample">[CLM-xxxx]</span> chip against the live
+      <a href="https://github.com/kernloop/kernloop/tree/main/claims/registry" rel="noopener noreferrer">claims registry</a>.
+      For the current set of verified claims, see the registry rather than a number here.
+    </p>
+    <p class="point-in-time">Point-in-time as of 2026-06.</p>
+  </footer>
+</body>
+</html>

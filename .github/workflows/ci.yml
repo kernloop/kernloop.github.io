@@ -1,0 +1,90 @@
+# CI for kernloop.github.io — the site about "documentation cannot lie about
+# behavior" whose own CI prevents it from lying.
+#
+# Three jobs. The claims-honesty job is the load-bearing, REQUIRED check: it
+# resolves every [CLM-xxxx] chip on the site against the LIVE kernloop registry,
+# so a dangling claim cannot reach production. The HTML/link jobs are quality
+# gates. Dependency-light: zero npm install for claims-honesty (Node stdlib).
+#
+# Action pinning: third-party actions (html5validator-action, lychee-action) are
+# pinned to full 40-char commit SHAs — supply-chain safety, since a moved tag
+# could run attacker code on a PR — with a trailing `# vX.Y.Z` comment for human
+# readability. First-party actions/* are left on their major tag (trusted
+# publisher). No cross-repo token is passed to any step (see jobs below).
+name: site-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Least privilege: read-only contents. No job passes a token to its steps — the
+# claims check reads the public kernloop registry over anonymous raw URLs, and
+# lychee checks public links unauthenticated, so the site-repo GITHUB_TOKEN is
+# never handed to cross-repo work.
+permissions:
+  contents: read
+
+concurrency:
+  group: site-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ── THE THESIS GATE ──────────────────────────────────────────────────────
+  # Required check. Every [CLM-xxxx] referenced on the site must resolve in the
+  # live kernloop claims registry, or this fails. Machine-enforced honesty.
+  claims-honesty:
+    name: claims-honesty (required)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20" # global fetch is stable on Node 20+
+
+      - name: Verify every [CLM] chip resolves in the live registry
+        # No token: the script reads the public registry over anonymous raw
+        # URLs (raw.githubusercontent.com has ample headroom for ~13 files).
+        run: node scripts/check-claims.mjs
+
+  # ── HTML validity ────────────────────────────────────────────────────────
+  html-validate:
+    name: html-validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate HTML (html5validator / Nu Html Checker)
+        uses: Cyb3r-Jak3/html5validator-action@41633d488eb36e18fd1a95ffc83daf1bf22a75bd # v7.2.0
+        with:
+          root: . # scan *.html in the repo root
+          css: true # also validate <style> / inline CSS
+
+  # ── Internal link integrity ──────────────────────────────────────────────
+  link-check:
+    name: link-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check links (lychee)
+        uses: lycheeverse/lychee-action@a8c4c7cb88f0c7386610c35eb25108e448569cb0 # v2.7.0
+        with:
+          # Verify every link; fail the build on any broken one. The site is
+          # dependency-free and same-origin, so internal links must resolve.
+          # External github.com links are real and reachable; --max-retries
+          # absorbs transient flakes so the gate only fails on genuine breakage.
+          args: >-
+            --no-progress
+            --max-retries 3
+            --retry-wait-time 5
+            --accept 200,206,429
+            --exclude-mail
+            './**/*.html'
+          fail: true
