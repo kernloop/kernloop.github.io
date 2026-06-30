@@ -15,11 +15,15 @@ visible `[CLM-xxxx]` chip linking to the claim that backs it, or it is omitted.
 The repo's CI does more than spell-check those chips — it **resolves** every
 referenced claim against the live kernloop registry
 ([kernloop/kernloop](https://github.com/kernloop/kernloop)). A dangling,
-renamed, or invented claim id fails the build. CI also runs HTML validation and
-link checking, so a broken link or malformed markup fails too.
+renamed, or invented claim id fails the build. The Install section's
+build-provenance assertion is held to the same standard: CI resolves the live npm
+attestation for every published `@kernloop/*` package and fails if any one lacks a
+SLSA provenance signature. CI also runs HTML validation and link checking, so a
+broken link or malformed markup fails too.
 
 - CI workflow: `.github/workflows/ci.yml`
 - Claims resolver: `scripts/check-claims.mjs`
+- Provenance resolver: `scripts/check-provenance.mjs`
 
 ## Local development
 
