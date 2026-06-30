@@ -1,10 +1,13 @@
 # CI for kernloop.github.io — the site about "documentation cannot lie about
 # behavior" whose own CI prevents it from lying.
 #
-# Three jobs. The claims-honesty job is the load-bearing, REQUIRED check: it
+# Four jobs. The claims-honesty job is the load-bearing, REQUIRED check: it
 # resolves every [CLM-xxxx] chip on the site against the LIVE kernloop registry,
-# so a dangling claim cannot reach production. The HTML/link jobs are quality
-# gates. Dependency-light: zero npm install for claims-honesty (Node stdlib).
+# so a dangling claim cannot reach production. The provenance-honesty job is the
+# matching gate for the Install section's build-provenance assertion: it proves
+# every published @kernloop/* package carries a real SLSA build-provenance
+# attestation, so dropping any one turns the build red. The HTML/link jobs are quality
+# gates. Dependency-light: zero npm install for the honesty jobs (Node stdlib).
 #
 # Action pinning: third-party actions (html5validator-action, lychee-action) are
 # pinned to full 40-char commit SHAs — supply-chain safety, since a moved tag
@@ -50,6 +53,29 @@ jobs:
         # No token: the script reads the public registry over anonymous raw
         # URLs (raw.githubusercontent.com has ample headroom for ~13 files).
         run: node scripts/check-claims.mjs
+
+  # ── PROVENANCE SELF-ENFORCEMENT ──────────────────────────────────────────
+  # The Install section asserts the @kernloop/* packages ship WITH BUILD
+  # PROVENANCE (npm OIDC trusted publishing / SLSA, signed on GitHub Actions).
+  # This job makes that assertion self-enforcing: it resolves the latest
+  # published @kernloop/cli and proves the npm registry serves a real
+  # provenance/SLSA attestation for it. Drop the attestation → red build.
+  provenance-honesty:
+    name: provenance-honesty (required)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20" # global fetch is stable on Node 20+
+
+      - name: Verify the published CLI carries a build-provenance attestation
+        # No token: the npm public registry and its attestation endpoint are
+        # anonymous — no NPM_TOKEN / GITHUB_TOKEN needed.
+        run: node scripts/check-provenance.mjs
 
   # ── HTML validity ────────────────────────────────────────────────────────
   html-validate:

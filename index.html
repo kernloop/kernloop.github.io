@@ -14,6 +14,7 @@
   <header class="site-header">
     <p class="wordmark">kernloop</p>
     <nav aria-label="Primary">
+      <a href="#install">Install</a>
       <a href="#thesis">Thesis</a>
       <a href="#architecture">Architecture</a>
       <a href="#honesty">Honesty</a>
@@ -31,6 +32,56 @@
       </p>
       <p class="cta">
         <a class="button" href="https://github.com/kernloop/kernloop" rel="noopener noreferrer">View the repository on GitHub</a>
+      </p>
+    </section>
+
+    <section id="install" aria-labelledby="install-heading">
+      <h2 id="install-heading">Get started</h2>
+
+      <h3>First touch</h3>
+      <p>
+        Run the CLI without installing anything — <code>npx</code> resolves the latest
+        published version and prints the command surface:
+      </p>
+      <pre class="commands"><code>npx @kernloop/cli --help</code></pre>
+
+      <h3>Install globally</h3>
+      <p>
+        For repeated use, install the CLI; its binary is <code>kernloop</code>:
+      </p>
+      <pre class="commands"><code>npm i -g @kernloop/cli
+kernloop --help</code></pre>
+      <p>
+        Start the MCP server with <code>kernloop serve</code>. Its surface is bounded
+        to exactly eleven tools — never a twelfth.
+      </p>
+      <p class="claim-line">
+        <a class="clm" rel="noopener noreferrer" href="https://github.com/kernloop/kernloop/blob/main/claims/registry/CLM-0033.yaml">CLM-0033</a>
+      </p>
+      <p class="muted">
+        Early v0 (0.1.x) — wiring-complete, not production-ready.
+      </p>
+
+      <h3>Where the bytes come from</h3>
+      <p>
+        All <code>@kernloop/*</code> packages are published together in lockstep. Every
+        release from 0.1.1 onward is published straight from this repository's CI over
+        npm OIDC trusted publishing — no long-lived token is held — and carries build
+        provenance: an SLSA attestation signed on GitHub Actions, so the published bytes
+        are cryptographically traceable to the exact commit and workflow that built them.
+        (The first release, 0.1.0, was a one-time manual bootstrap and predates this.)
+        That is <strong>supply-chain integrity</strong> — a guarantee about where the
+        code came from — a different guarantee from the claims gate, which keeps the docs
+        honest about what the code <em>does</em>. The workflow that publishes and signs
+        every release is in the open:
+      </p>
+      <p>
+        <a href="https://github.com/kernloop/kernloop/blob/main/.github/workflows/release.yml" rel="noopener noreferrer">the release workflow</a>
+      </p>
+      <p>
+        For everything else — the full command set, every package, and the canonical
+        loop in source — see the
+        <a href="https://github.com/kernloop/kernloop" rel="noopener noreferrer">repository</a>.
       </p>
     </section>
 
